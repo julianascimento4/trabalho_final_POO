@@ -7,12 +7,13 @@ public abstract class Pessoa {
     private String email;
 
     public Pessoa(String nome, String cpf, String telefone, String email) {
-        this.nome = nome;
+    	this.nome = nome;
         this.cpf = cpf;
         this.telefone = telefone;
         this.email = email;
     }
-     public String getNome(){
+
+	 public String getNome(){
         return nome;
     }
 
