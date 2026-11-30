@@ -6,6 +6,8 @@ public class Doador {
     private String email;
     private String numero;
     private String endereco;
+    
+    
     public Doador(String nome, String cpfCnpj, String email, String numero, String endereco ){
         this.nome = nome;
         this.cpfCnpj = cpfCnpj;

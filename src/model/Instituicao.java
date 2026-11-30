@@ -1,6 +1,7 @@
 package model;
 
 public class Instituicao {
+	private int idInstituicao;
     private String nome;
     private String cnpj;
     private String tipo;
@@ -9,8 +10,9 @@ public class Instituicao {
     private String email;
     private String numero;
 
-    public Instituicao(String nome, String cnpj, String tipo, String endereco, String finalidade, String email, String numero){
-        this.nome = nome;
+    public Instituicao(int idInstituicao, String nome, String cnpj, String tipo, String endereco, String finalidade, String email, String numero){
+        this.idInstituicao = idInstituicao;
+    	this.nome = nome;
         this.cnpj = cnpj;
         this.tipo = tipo;
         this.endereco = endereco;
@@ -18,7 +20,19 @@ public class Instituicao {
         this.email = email;
         this.numero = numero;
     }
-    public String getNome(){
+    
+    
+    public int getIdInstituicao() {
+		return idInstituicao;
+	}
+
+
+	public void setIdInstituicao(int idInstituicao) {
+		this.idInstituicao = idInstituicao;
+	}
+
+
+	public String getNome(){
         return nome;
     }
     public void setNome(String nome){
