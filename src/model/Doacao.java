@@ -8,12 +8,15 @@ public abstract class Doacao {
     private Campanha campanha;
     private LocalDate data;
     private String descricao;
+    private double valor;
 
-    public Doacao(Doador doador, Campanha campanha, LocalDate data, String descricao){
+    public Doacao(Doador doador, Campanha campanha, LocalDate data, 
+                String descricao, double valor){
         this.doador = doador;
         this.campanha = campanha;
         this.data = data;
         this.descricao = descricao;
+        this.valor = valor;
     }
     public int getId(){
         return id;
@@ -44,5 +47,11 @@ public abstract class Doacao {
     }
     public void setDescricao(String descricao){
         this.descricao = descricao;
+    }
+    public double getValor() {
+        return valor;
+    }
+    public void setValor(double valor) {
+        this.valor = valor;
     }
 }
