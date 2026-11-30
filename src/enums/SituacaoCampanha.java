@@ -1,5 +1,8 @@
 package enums;
 
-public class SituacaoCampanha {
+public enum SituacaoCampanha {
+    ATIVA, 
+    ENCERRADA, 
+    CANCELADA
 
 }
