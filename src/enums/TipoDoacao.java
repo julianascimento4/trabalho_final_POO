@@ -1,5 +1,5 @@
 package enums;
 
-public class TipoDoacao {
-
+public enum TipoDoacao {
+    FINANCEIRA;
 }
