@@ -10,7 +10,7 @@ public abstract class Pessoa {
     public Pessoa(String nome, String cpf, String senha, String telefone, String email) {
     	this.nome = nome;
         this.cpf = cpf;
-        this.senha
+        this.senha = senha;
         this.telefone = telefone;
         this.email = email;
     }
@@ -35,7 +35,7 @@ public abstract class Pessoa {
         return senha;
     }
 
-    ppublic void setSenha(String senha) {
+    public void setSenha(String senha) {
         this.senha = senha;
     }
 
