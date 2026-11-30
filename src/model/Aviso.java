@@ -1,5 +1,5 @@
 package model;
 
-public class Aviso {
-
+public interface Aviso {
+    void enviarAviso(String mensagem);
 }
