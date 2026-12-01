@@ -8,7 +8,6 @@ import java.sql.Date;
 import model.Campanha;
 import model.Instituicao;
 import java.util.ArrayList;
-
 import enums.SituacaoCampanha;
 
 public class CampanhaDAO {
