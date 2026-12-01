@@ -10,14 +10,24 @@ public class Doacao {
     private String descricao;
     private double valor;
 
-    public Doacao(Doador doador, Campanha campanha, LocalDate data, 
+    public Doacao(String id, Doador doador, Campanha campanha, LocalDate data, 
                 String descricao, double valor){
+        this.id = id;
         this.doador = doador;
         this.campanha = campanha;
         this.data = data;
         this.descricao = descricao;
         this.valor = valor;
+        totalDoacoes++;
+        // cria id com formato de D+horario+quantidade de doações
+        this.id = "D" + System.currentTimeMillis() + "-" + totalDoacoes;
     }
+    private static int totalDoacoes = 0;
+
+    public static int getTotalDoacoes() {
+        return totalDoacoes;
+    }
+
     public String getId(){
         return id;
     }
