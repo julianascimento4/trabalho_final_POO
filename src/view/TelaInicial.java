@@ -61,9 +61,7 @@ public class TelaInicial extends JFrame {
         });
 
         btnConhecer.addActionListener(e -> {
-            JOptionPane.showMessageDialog(
-                this, "Área de campanhas disponíveis"
-            );
+            new ConhecaCampanhas().setVisible(true);
         });
 
         // Adicionando os painéis
