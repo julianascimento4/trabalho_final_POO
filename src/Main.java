@@ -38,6 +38,9 @@ public class Main {
         }
             System.out.println("Doações criadas: " + Doacao.getTotalDoacoes());
 
+        
+        Campanha campan = new CampanhaDAO().listar().get(0);
+        campan.setDoacoes(new DoacaoDAO().listarPorCampanha(campan));
+        System.out.println(campan);
     }
-    
 }

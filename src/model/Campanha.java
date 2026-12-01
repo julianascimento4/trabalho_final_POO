@@ -133,6 +133,10 @@ public class Campanha {
 		}
 		return (getValorArrecadado() / this.metaValor) * 100;
 	}
+
+	public void setDoacoes(ArrayList<Doacao> doacoes) {
+    	this.doacoes = doacoes;
+	}
 	
 	@Override
 	public String toString() {
