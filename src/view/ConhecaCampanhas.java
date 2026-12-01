@@ -12,6 +12,9 @@ import java.awt.Graphics2D;
 import java.awt.GridLayout;
 import java.awt.RenderingHints;
 import java.math.BigDecimal;
+import java.time.LocalDate;
+import java.util.ArrayList;
+import java.time.LocalDate;
 
 import javax.swing.JButton;
 import javax.swing.JFrame;
@@ -22,7 +25,20 @@ import javax.swing.JScrollPane;
 import javax.swing.SwingUtilities;
 import javax.swing.border.EmptyBorder;
 
+import dao.CampanhaDAO;
+import dao.DoacaoDAO;
+import dao.DoadorDAO;
+import excecoes.ValorInvalidoException;
+import model.Campanha;
+import model.Doacao;
+import model.Doador;
+import service.CampanhaService;
+import service.DoacaoService;
+
 public class ConhecaCampanhas extends JFrame {
+
+        private final CampanhaService campanhaService = new CampanhaService(new CampanhaDAO());
+    private final DoacaoService doacaoService = new DoacaoService(new DoacaoDAO());
 
     public ConhecaCampanhas() {
 
@@ -75,7 +91,7 @@ public class ConhecaCampanhas extends JFrame {
 
         // Painel das campanhas
         JPanel painelCampanhas = new JPanel(
-            new GridLayout(3, 1, 15, 15)
+            new GridLayout(0, 1, 15, 15)
         );
 
         painelCampanhas.setBackground(Color.WHITE);
@@ -83,24 +99,12 @@ public class ConhecaCampanhas extends JFrame {
             new EmptyBorder(15, 45, 20, 45)
         );
 
-        // Campanhas de exemplo
-        painelCampanhas.add(criarCampanha(
-            "Ajude uma família",
-            "Arrecadação para ajudar famílias em situação de vulnerabilidade.",
-            "R$ 5.000,00"
-        ));
-
-        painelCampanhas.add(criarCampanha(
-            "Alimentos para todos",
-            "Campanha de arrecadação de alimentos para famílias.",
-            "R$ 3.000,00"
-        ));
-
-        painelCampanhas.add(criarCampanha(
-            "Material escolar",
-            "Ajude crianças com materiais escolares.",
-            "R$ 2.000,00"
-        ));
+        ArrayList<Campanha> campanhas = campanhaService.listar();
+        for (Campanha c : campanhas) {
+            // traz as doações do banco para a campanha calcular o valor arrecadado
+            c.setDoacoes(doacaoService.listarPorCampanha(c));
+            painelCampanhas.add(criarCampanha(c));
+        }
 
         // Rolagem
         JScrollPane scroll = new JScrollPane(painelCampanhas);
@@ -138,11 +142,7 @@ public class ConhecaCampanhas extends JFrame {
     }
 
     // Método para criar cada campanha
-    private JPanel criarCampanha(
-        String nome,
-        String descricao,
-        String meta
-    ) {
+    private JPanel criarCampanha(Campanha camp) {
 
         JPanel painel = new JPanel(new BorderLayout(15, 5));
         painel.setBackground(new Color(202, 211, 220));
@@ -160,17 +160,19 @@ public class ConhecaCampanhas extends JFrame {
             new Color(202, 211, 220)
         );
 
-        JLabel lblNome = new JLabel(nome);
+        JLabel lblNome = new JLabel(camp.getTitulo());
         lblNome.setFont(
             new Font("Arial", Font.BOLD, 20)
         );
 
-        JLabel lblDescricao = new JLabel(descricao);
+        JLabel lblDescricao = new JLabel(camp.getDescricao());
         lblDescricao.setFont(
             new Font("Arial", Font.PLAIN, 14)
         );
 
-        JLabel lblMeta = new JLabel("Meta: " + meta);
+        JLabel lblMeta = new JLabel(String.format (
+            "Meta: R$ %.2f  |   Arrecadado: R$ %.2f",
+            camp.getMetaValor(), camp.getValorArrecadado()));
         lblMeta.setFont(
             new Font("Arial", Font.BOLD, 15)
         );
@@ -186,7 +188,7 @@ public class ConhecaCampanhas extends JFrame {
 
             String valor = JOptionPane.showInputDialog(
                 this,
-                "Quanto deseja doar para: " + nome + "?"
+                "Quanto deseja doar para: " + camp.getTitulo() + "?"
             );
 
             if (valor == null) {
@@ -206,13 +208,27 @@ public class ConhecaCampanhas extends JFrame {
                     return;
                 }
 
-                JOptionPane.showMessageDialog(
-                    this,
-                    "Campanha escolhida: " + nome
-                    + "\nValor da doação: R$ "
-                    + valorDoacao.toPlainString()
-                    + "\n\nSua escolha foi registrada na tela!"
-                );
+                              Doador doador = new DoadorDAO().buscarPorCpf("12345678901"); // usuário de teste
+                if (doador == null) {
+                    JOptionPane.showMessageDialog(this, "Doador de teste não encontrado no banco!");
+                    return;
+                }
+
+                Doacao doacao = new Doacao(doador, camp, LocalDate.now(),
+                        "Doação pelo sistema", valorDoacao.doubleValue());
+
+                try {
+                    camp.receberDoacao(doacao);   // valida (valor e campanha ativa) e soma
+                    if (doacaoService.registrar(doacao)) {   // grava no banco
+                        JOptionPane.showMessageDialog(this, "Doação registrada! Obrigado.");
+                        dispose();                              // reabre a tela já atualizada
+                        new ConhecaCampanhas().setVisible(true);
+                    } else {
+                        JOptionPane.showMessageDialog(this, "Não foi possível gravar a doação.");
+                    }
+                } catch (ValorInvalidoException exValor) {
+                    JOptionPane.showMessageDialog(this, exValor.getMessage());
+                }
 
             } catch (NumberFormatException ex) {
 
