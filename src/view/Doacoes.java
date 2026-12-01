@@ -45,12 +45,12 @@ public class Doacoes extends JFrame {
         painel.add(instituicao);
 
         // Botões
-        JButton cadastrar = new JButton("cadastrar " + " doação");
+        JButton cadastrar = new JButton("cadastrar ");
         cadastrar.setFont(new Font("Arial", Font.BOLD, 18));
         cadastrar.setBounds(540, 510, 150, 45);
         painel.add(cadastrar);
 
-        JButton excluir = new JButton("excluir " +  " doação");
+        JButton excluir = new JButton("excluir ");
         excluir.setFont(new Font("Arial", Font.BOLD, 18));
         excluir.setBounds(690, 510, 140, 45);
         painel.add(excluir);

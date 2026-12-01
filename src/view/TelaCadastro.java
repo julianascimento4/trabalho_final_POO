@@ -169,11 +169,9 @@ public class TelaCadastro extends JFrame {
                         "Login realizado com sucesso!"
                     );
 
-                    // Abre a tela inicial
                     TelaInicial tela = new TelaInicial();
                     tela.setVisible(true);
 
-                    // Fecha a tela de cadastro
                     TelaCadastro.this.dispose();
 
                 } else {

@@ -56,6 +56,12 @@ public class TelaInicial extends JFrame {
                 "Área de doações");
         });
 
+        btnDoacao.addActionListener(e -> {
+            Doacoes tela = new Doacoes();
+            tela.setVisible(true);
+            this.dispose();
+        });
+
         btnVoluntario.addActionListener(e -> {
             JOptionPane.showMessageDialog(this,
                 "Área de voluntários");
