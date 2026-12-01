@@ -1,3 +1,4 @@
+
 package view;
 
 import java.awt.*;
@@ -10,7 +11,7 @@ public class TelaInicial extends JFrame {
 
     public TelaInicial() {
 
-        setTitle("Sistema de Doações");
+        setTitle("");
         setSize(866, 608);
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setLocationRelativeTo(null);
@@ -24,7 +25,10 @@ public class TelaInicial extends JFrame {
         lblBemVindo.setFont(new Font("Arial", Font.BOLD, 32));
         lblBemVindo.setForeground(Color.BLACK);
 
-        JPanel painelTitulo = new JPanel(new FlowLayout(FlowLayout.LEFT));
+        JPanel painelTitulo = new JPanel(
+            new FlowLayout(FlowLayout.LEFT)
+        );
+
         painelTitulo.setBackground(Color.WHITE);
         painelTitulo.setBorder(
             new EmptyBorder(48, 65, 0, 0)
@@ -33,49 +37,45 @@ public class TelaInicial extends JFrame {
         painelTitulo.add(lblBemVindo);
 
         // Painel dos botões
-        JPanel painelBotoes = new JPanel(new GridLayout(3, 1, 0, 36));
+        JPanel painelBotoes = new JPanel(
+            new GridLayout(2, 1, 0, 36)
+        );
+
         painelBotoes.setBackground(Color.WHITE);
         painelBotoes.setBorder(
             new EmptyBorder(55, 50, 90, 50)
         );
 
         // Botões
-        JButton btnDoacao = criarBotao("Fazer doação");
-        JButton btnVoluntario = criarBotao("Ser Voluntário");
-        JButton btnInstituicoes = criarBotao("Conheça Instituições");
+        JButton btnCadastrar = criarBotao("Cadastrar Campanha");
+        JButton btnConhecer = criarBotao("Conheça Campanhas");
 
-        painelBotoes.add(btnDoacao);
-        painelBotoes.add(btnVoluntario);
-        painelBotoes.add(btnInstituicoes);
+        painelBotoes.add(btnCadastrar);
+        painelBotoes.add(btnConhecer);
 
         // Ações dos botões
-        btnDoacao.addActionListener(e -> {
-            JOptionPane.showMessageDialog(this,
-                "Área de doações");
-        });
-
-        btnDoacao.addActionListener(e -> {
-            Doacoes tela = new Doacoes();
+        btnCadastrar.addActionListener(e -> {
+            CadastroCampanha tela = new CadastroCampanha();
             tela.setVisible(true);
             this.dispose();
         });
 
-        btnVoluntario.addActionListener(e -> {
-            JOptionPane.showMessageDialog(this,
-                "Área de voluntários");
-        });
-
-        btnInstituicoes.addActionListener(e -> {
-            JOptionPane.showMessageDialog(this,
-                "Área de instituições");
+        btnConhecer.addActionListener(e -> {
+            JOptionPane.showMessageDialog(
+                this, "Área de campanhas disponíveis"
+            );
         });
 
         // Adicionando os painéis
-        painelPrincipal.add(painelTitulo, BorderLayout.NORTH);
-        painelPrincipal.add(painelBotoes, BorderLayout.CENTER);
+        painelPrincipal.add(
+            painelTitulo, BorderLayout.NORTH
+        );
+
+        painelPrincipal.add(
+            painelBotoes, BorderLayout.CENTER
+        );
 
         add(painelPrincipal);
-
     }
 
     // Método para criar botões arredondados
@@ -127,7 +127,5 @@ public class TelaInicial extends JFrame {
         SwingUtilities.invokeLater(() -> {
             new TelaInicial().setVisible(true);
         });
-
     }
 }
-
