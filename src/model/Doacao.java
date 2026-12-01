@@ -3,7 +3,7 @@ package model;
 import java.time.LocalDate;
 
 public class Doacao {
-    private int id;
+    private String id;
     private Doador doador;
     private Campanha campanha;
     private LocalDate data;
@@ -18,10 +18,10 @@ public class Doacao {
         this.descricao = descricao;
         this.valor = valor;
     }
-    public int getId(){
+    public String getId(){
         return id;
     }
-    public void setId(int id){
+    public void setId(String id){
         this.id = id;
     }
     public Doador getDoador(){

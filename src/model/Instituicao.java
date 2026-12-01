@@ -6,7 +6,7 @@ public class Instituicao {
     private String senha;
     private String endereco;
     private String email;
-    private String numero;
+    private String telefone;
 
     public Instituicao(String nome, String cnpj, String senha, String endereco, 
                     String email, String numero){
@@ -15,7 +15,7 @@ public class Instituicao {
         this.senha = senha;
         this.endereco = endereco;
         this.email = email;
-        this.numero = numero;
+        this.telefone = numero;
     }
 
 	public String getNome(){
@@ -48,10 +48,10 @@ public class Instituicao {
     public void setEmail(String email){
         this.email = email;
     }
-      public String getNumero(){
-        return numero;
+      public String getTelefone(){
+        return telefone;
     }
-    public void setNumero(String numero){
-        this.numero = numero;
+    public void setTelefone(String numero){
+        this.telefone = numero;
     }
 }

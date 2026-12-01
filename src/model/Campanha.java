@@ -13,7 +13,9 @@ public class Campanha {
 	private SituacaoCampanha situacao;
 	private LocalDate dataInicio;
 	private Instituicao instituicao;
-	
+
+	private ArrayList<Doacao> doacoes = new ArrayList<>();
+
 	// Construtor vazio (usado ao ler o banco de dados)
 	public Campanha() {}
 	
@@ -36,8 +38,6 @@ public class Campanha {
 		this(idCampanha, titulo, descricao, LocalDate.now(), instituicao, metaValor);
 	}
 	
-	private ArrayList<Doacao> doacoes = new ArrayList<>();
-
 	public double getValorArrecadado() {
 		double total = 0;
 		for (Doacao d : doacoes) {

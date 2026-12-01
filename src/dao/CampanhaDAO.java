@@ -2,10 +2,8 @@ package dao;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
-import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Date;
-import enums.SituacaoCampanha;
 import model.Campanha;
 
 public class CampanhaDAO {
@@ -22,9 +20,9 @@ public class CampanhaDAO {
             ps.setString(2, c.getTitulo());
             ps.setString(3, c.getDescricao());
             ps.setDouble(4, c.getMetaValor());
-            ps.setString(6, c.getSituacao().name());
-            ps.setDate(7, Date.valueOf(c.getDataInicio()));
-            ps.setString(8, c.getInstituicao().getCnpj());
+            ps.setString(5, c.getSituacao().name());
+            ps.setDate(6, Date.valueOf(c.getDataInicio()));
+            ps.setString(7, c.getInstituicao().getCnpj());
 
             ps.executeUpdate();
             return true;
