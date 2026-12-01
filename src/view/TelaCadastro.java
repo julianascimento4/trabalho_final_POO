@@ -159,21 +159,25 @@ public class TelaCadastro extends JFrame {
             public void actionPerformed(ActionEvent e) {
 
                 String usuario = txtUsuario.getText();
-
                 char[] senha = passwordField.getPassword();
 
                 if (usuario.equals("admin") &&
                     new String(senha).equals("1234")) {
 
                     JOptionPane.showMessageDialog(
-                        null,
+                        TelaCadastro.this,
                         "Login realizado com sucesso!"
                     );
+
+                    TelaInicial tela = new TelaInicial();
+                    tela.setVisible(true);
+
+                    TelaCadastro.this.dispose();
 
                 } else {
 
                     JOptionPane.showMessageDialog(
-                        null,
+                        TelaCadastro.this,
                         "Usuário ou senha incorretos!",
                         "Erro de login",
                         JOptionPane.ERROR_MESSAGE

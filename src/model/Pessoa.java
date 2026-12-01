@@ -3,16 +3,19 @@ package model;
 public abstract class Pessoa {
     private String nome;
     private String cpf;
+    private String senha;
     private String telefone;
     private String email;
 
-    public Pessoa(String nome, String cpf, String telefone, String email) {
-        this.nome = nome;
+    public Pessoa(String nome, String cpf, String senha, String telefone, String email) {
+    	this.nome = nome;
         this.cpf = cpf;
+        this.senha = senha;
         this.telefone = telefone;
         this.email = email;
     }
-     public String getNome(){
+
+	 public String getNome(){
         return nome;
     }
 
@@ -26,6 +29,14 @@ public abstract class Pessoa {
 
     public void setCpf(String cpf) {
         this.cpf = cpf;
+    }
+
+    public String getSenha() {
+        return senha;
+    }
+
+    public void setSenha(String senha) {
+        this.senha = senha;
     }
 
     public String getTelefone() {

@@ -2,23 +2,35 @@ package model;
 
 import java.time.LocalDate;
 
-public abstract class Doacao {
-    private int id;
+public class Doacao {
+    private String id;
     private Doador doador;
     private Campanha campanha;
     private LocalDate data;
     private String descricao;
+    private double valor;
 
-    public Doacao(Doador doador, Campanha campanha, LocalDate data, String descricao){
+    public Doacao(Doador doador, Campanha campanha, LocalDate data, 
+                String descricao, double valor){
         this.doador = doador;
         this.campanha = campanha;
         this.data = data;
         this.descricao = descricao;
+        this.valor = valor;
+        totalDoacoes++;
+        // cria id com formato de D+horario+quantidade de doações
+        this.id = "D" + System.currentTimeMillis() + "-" + totalDoacoes;
     }
-    public int getId(){
+    private static int totalDoacoes = 0;
+
+    public static int getTotalDoacoes() {
+        return totalDoacoes;
+    }
+
+    public String getId(){
         return id;
     }
-    public void setId(int id){
+    public void setId(String id){
         this.id = id;
     }
     public Doador getDoador(){
@@ -44,5 +56,11 @@ public abstract class Doacao {
     }
     public void setDescricao(String descricao){
         this.descricao = descricao;
+    }
+    public double getValor() {
+        return valor;
+    }
+    public void setValor(double valor) {
+        this.valor = valor;
     }
 }

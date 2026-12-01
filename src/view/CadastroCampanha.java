@@ -1,0 +1,186 @@
+
+package view;
+
+import java.awt.*;
+import javax.swing.*;
+import javax.swing.border.EmptyBorder;
+
+public class CadastroCampanha extends JFrame {
+
+    public CadastroCampanha() {
+
+        setTitle("");
+        setSize(866, 608);
+        setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
+        setLocationRelativeTo(null);
+        setResizable(false);
+
+        JPanel painelPrincipal = new JPanel(new BorderLayout());
+        painelPrincipal.setBackground(Color.WHITE);
+
+        // Título
+        JLabel lblTitulo = new JLabel("Cadastrar Campanha");
+        lblTitulo.setFont(new Font("Arial", Font.BOLD, 32));
+        lblTitulo.setForeground(Color.BLACK);
+
+        JPanel painelTitulo = new JPanel(
+            new FlowLayout(FlowLayout.LEFT)
+        );
+
+        painelTitulo.setBackground(Color.WHITE);
+        painelTitulo.setBorder(
+            new EmptyBorder(35, 65, 15, 0)
+        );
+
+        painelTitulo.add(lblTitulo);
+
+        // Painel do formulário
+        JPanel painelFormulario = new JPanel(
+            new GridLayout(8, 1, 10, 8)
+        );
+
+        painelFormulario.setBackground(Color.WHITE);
+        painelFormulario.setBorder(
+            new EmptyBorder(15, 100, 35, 100)
+        );
+
+        // Campos
+        JLabel lblNome = criarLabel("Nome da campanha:");
+        JTextField txtNome = new JTextField();
+
+        JLabel lblDescricao = criarLabel("Descrição:");
+        JTextArea txtDescricao = new JTextArea();
+        txtDescricao.setFont(new Font("Arial", Font.PLAIN, 16));
+        txtDescricao.setLineWrap(true);
+        txtDescricao.setWrapStyleWord(true);
+
+        JScrollPane scrollDescricao = new JScrollPane(txtDescricao);
+
+        JLabel lblMeta = criarLabel("Meta de arrecadação:");
+        JTextField txtMeta = new JTextField();
+
+        JLabel lblData = criarLabel("Data de encerramento:");
+        JTextField txtData = new JTextField();
+
+        // Adicionando campos
+        painelFormulario.add(lblNome);
+        painelFormulario.add(txtNome);
+
+        painelFormulario.add(lblDescricao);
+        painelFormulario.add(scrollDescricao);
+
+        painelFormulario.add(lblMeta);
+        painelFormulario.add(txtMeta);
+
+        painelFormulario.add(lblData);
+        painelFormulario.add(txtData);
+
+        // Painel dos botões
+        JPanel painelBotoes = new JPanel(
+            new FlowLayout(FlowLayout.CENTER, 30, 10)
+        );
+
+        painelBotoes.setBackground(Color.WHITE);
+
+        JButton btnCadastrar = criarBotao("Cadastrar");
+        JButton btnVoltar = criarBotao("Voltar");
+
+        painelBotoes.add(btnCadastrar);
+        painelBotoes.add(btnVoltar);
+
+        // Ações dos botões
+        btnCadastrar.addActionListener(e -> {
+
+            if (txtNome.getText().trim().isEmpty()
+                || txtDescricao.getText().trim().isEmpty()
+                || txtMeta.getText().trim().isEmpty()
+                || txtData.getText().trim().isEmpty()) {
+
+                JOptionPane.showMessageDialog(
+                    this,
+                    "Preencha todos os campos!"
+                );
+
+            } else {
+
+                JOptionPane.showMessageDialog(
+                    this,
+                    "Campanha cadastrada com sucesso!"
+                );
+            }
+        });
+
+        btnVoltar.addActionListener(e -> {
+            dispose();
+        });
+
+        // Organização da tela
+        painelPrincipal.add(
+            painelTitulo, BorderLayout.NORTH
+        );
+
+        painelPrincipal.add(
+            painelFormulario, BorderLayout.CENTER
+        );
+
+        painelPrincipal.add(
+            painelBotoes, BorderLayout.SOUTH
+        );
+
+        add(painelPrincipal);
+    }
+
+    // Método para criar labels
+    private JLabel criarLabel(String texto) {
+
+        JLabel label = new JLabel(texto);
+        label.setFont(new Font("Arial", Font.BOLD, 16));
+        label.setForeground(Color.BLACK);
+
+        return label;
+    }
+
+    // Método para criar botões arredondados
+    private JButton criarBotao(String texto) {
+
+        JButton botao = new JButton(texto) {
+
+            @Override
+            protected void paintComponent(Graphics g) {
+
+                Graphics2D g2 = (Graphics2D) g.create();
+
+                g2.setRenderingHint(
+                    RenderingHints.KEY_ANTIALIASING,
+                    RenderingHints.VALUE_ANTIALIAS_ON
+                );
+
+                g2.setColor(getBackground());
+
+                g2.fillRoundRect(
+                    0, 0, getWidth(), getHeight(),
+                    100, 100
+                );
+
+                g2.dispose();
+
+                super.paintComponent(g);
+            }
+        };
+
+        botao.setFont(new Font("Arial", Font.BOLD, 18));
+        botao.setBackground(new Color(202, 211, 220));
+        botao.setForeground(Color.BLACK);
+        botao.setFocusPainted(false);
+        botao.setBorderPainted(false);
+        botao.setContentAreaFilled(false);
+        botao.setOpaque(false);
+        botao.setCursor(
+            new Cursor(Cursor.HAND_CURSOR)
+        );
+        botao.setPreferredSize(new Dimension(200, 50));
+
+        return botao;
+    }
+}
+

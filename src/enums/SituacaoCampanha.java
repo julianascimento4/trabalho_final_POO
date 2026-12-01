@@ -1,8 +1,5 @@
 package enums;
 
 public enum SituacaoCampanha {
-    ATIVA, 
-    ENCERRADA, 
-    CANCELADA
-
+	ATIVA, ENCERRADA, META_ATINGIDA
 }
