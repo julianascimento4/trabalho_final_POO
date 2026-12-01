@@ -2,8 +2,19 @@
 package view;
 
 import java.awt.*;
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
+import java.time.format.DateTimeParseException;
+
 import javax.swing.*;
 import javax.swing.border.EmptyBorder;
+
+import dao.CampanhaDAO;
+import dao.InstituicaoDAO;
+import model.Campanha;
+import model.Instituicao;
+import service.CampanhaService;
+import service.InstituicaoService;
 
 public class CadastroCampanha extends JFrame {
 
@@ -59,7 +70,7 @@ public class CadastroCampanha extends JFrame {
         JLabel lblMeta = criarLabel("Meta de arrecadação:");
         JTextField txtMeta = new JTextField();
 
-        JLabel lblData = criarLabel("Data de encerramento:");
+        JLabel lblData = criarLabel("Data de inicio (dd/mm/aaaa):");
         JTextField txtData = new JTextField();
 
         // Adicionando campos
@@ -103,14 +114,47 @@ public class CadastroCampanha extends JFrame {
 
             } else {
 
-                JOptionPane.showMessageDialog(
-                    this,
-                    "Campanha cadastrada com sucesso!"
-                );
+                try {
+                    double meta = Double.parseDouble(txtMeta.getText().trim().replace(",", "."));
+                    if (meta <= 0) {
+                        JOptionPane.showMessageDialog(this, "A meta deve ser maior que zero!");
+                        return;
+                    }
+
+                    LocalDate data = LocalDate.parse(txtData.getText().trim(),
+                            DateTimeFormatter.ofPattern("dd/MM/yyyy"));
+
+                    Instituicao inst = new InstituicaoService(new InstituicaoDAO())
+                            .buscarPorCnpj("12345678000199");   // instituição de teste
+                    if (inst == null) {
+                        JOptionPane.showMessageDialog(this, "Instituição de teste não encontrada no banco!");
+                        return;
+                    }
+
+                    Campanha nova = new Campanha("C" + System.currentTimeMillis(),
+                            txtNome.getText().trim(), txtDescricao.getText().trim(),
+                            data, inst, meta);
+
+                    if (new CampanhaService(new CampanhaDAO()).cadastrar(nova)) {
+                        JOptionPane.showMessageDialog(this, "Campanha cadastrada com sucesso!");
+                        txtNome.setText("");
+                        txtDescricao.setText("");
+                        txtMeta.setText("");
+                        txtData.setText("");
+                    } else {
+                        JOptionPane.showMessageDialog(this, "Não foi possível gravar a campanha.");
+                    }
+
+                } catch (NumberFormatException ex) {
+                    JOptionPane.showMessageDialog(this, "Digite uma meta válida!");
+                } catch (DateTimeParseException ex) {
+                    JOptionPane.showMessageDialog(this, "Use a data no formato dd/mm/aaaa!");
+                }
             }
         });
 
         btnVoltar.addActionListener(e -> {
+            new TelaInicial().setVisible(true);
             dispose();
         });
 
