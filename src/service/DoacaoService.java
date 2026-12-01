@@ -1,35 +1,32 @@
 package service;
 
 import model.Doacao;
-import repository.DoacaoRepository;
+import model.Campanha;
+import dao.DoacaoDAO;
 
-import java.util.List;
+import java.util.ArrayList;
 
 public class DoacaoService {
 
-    private DoacaoRepository repository;
+    private DoacaoDAO dao;
 
-    public DoacaoService(DoacaoRepository repository) {
-        this.repository = repository;
+    public DoacaoService(DoacaoDAO dao) {
+        this.dao = dao;
     }
 
-    public void registrar(Doacao doacao) {
+    public boolean registrar(Doacao doacao) {
         if (doacao == null) {
             throw new IllegalArgumentException("Doação inválida!");
         }
 
-        repository.salvar(doacao);
+        return dao.inserir(doacao);
     }
 
-    public List<Doacao> listar() {
-        return repository.listar();
-    }
-
-    public void remover(Doacao doacao) {
-        if (doacao == null) {
-            throw new IllegalArgumentException("Doação inválida!");
+    public ArrayList<Doacao> listarPorCampanha(Campanha campanha) {
+        if (campanha == null) {
+            throw new IllegalArgumentException("Campanha inválida!");
         }
 
-        repository.remover(doacao);
+        return dao.listarPorCampanha(campanha);
     }
 }

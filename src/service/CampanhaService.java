@@ -1,35 +1,27 @@
 package service;
 
 import model.Campanha;
-import repository.CampanhaRepository;
+import dao.CampanhaDAO;
 
-import java.util.List;
+import java.util.ArrayList;
 
 public class CampanhaService {
 
-    private CampanhaRepository repository;
+    private CampanhaDAO dao;
 
-    public CampanhaService(CampanhaRepository repository) {
-        this.repository = repository;
+    public CampanhaService(CampanhaDAO dao) {
+        this.dao = dao;
     }
 
-    public void cadastrar(Campanha campanha) {
+    public boolean cadastrar(Campanha campanha) {
         if (campanha == null) {
             throw new IllegalArgumentException("Campanha inválida!");
         }
 
-        repository.salvar(campanha);
+        return dao.inserir(campanha);
     }
 
-    public List<Campanha> listar() {
-        return repository.listar();
-    }
-
-    public void remover(Campanha campanha) {
-        if (campanha == null) {
-            throw new IllegalArgumentException("Campanha inválida!");
-        }
-
-        repository.remover(campanha);
+    public ArrayList<Campanha> listar() {
+        return dao.listar();
     }
 }

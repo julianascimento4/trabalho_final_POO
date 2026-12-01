@@ -1,35 +1,35 @@
 package service;
 
 import model.Doador;
-import repository.DoadorRepository;
+import dao.DoadorDAO;
 
-import java.util.List;
+import java.util.ArrayList;
 
 public class DoadorService {
 
-    private DoadorRepository repository;
+    private DoadorDAO dao;
 
-    public DoadorService(DoadorRepository repository) {
-        this.repository = repository;
+    public DoadorService(DoadorDAO dao) {
+        this.dao = dao;
     }
 
-    public void cadastrar(Doador doador) {
+    public boolean cadastrar(Doador doador) {
         if (doador == null) {
             throw new IllegalArgumentException("Doador inválido!");
         }
 
-        repository.salvar(doador);
+        return dao.inserir(doador);
     }
 
-    public List<Doador> listar() {
-        return repository.listar();
+    public ArrayList<Doador> listar() {
+        return dao.listar();
     }
 
-    public void remover(Doador doador) {
-        if (doador == null) {
-            throw new IllegalArgumentException("Doador inválido!");
+    public Doador buscarPorCpf(String cpf) {
+        if (cpf == null || cpf.isEmpty()) {
+            throw new IllegalArgumentException("CPF inválido!");
         }
 
-        repository.remover(doador);
+        return dao.buscarPorCpf(cpf);
     }
 }
