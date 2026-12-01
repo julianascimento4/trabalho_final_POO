@@ -5,9 +5,12 @@ import java.time.LocalDate;
 import dao.CampanhaDAO;
 import dao.Conexao;
 import dao.DoacaoDAO;
+import dao.DoadorDAO;
+import dao.InstituicaoDAO;
 import model.Campanha;
 import model.Doacao;
 import model.Doador;
+import model.Instituicao;
 
 public class Main {
     public static void main(String[] args) {
@@ -42,5 +45,21 @@ public class Main {
         Campanha campan = new CampanhaDAO().listar().get(0);
         campan.setDoacoes(new DoacaoDAO().listarPorCampanha(campan));
         System.out.println(campan);
+
+        // Teste DoadorDAO
+        DoadorDAO doadorDao = new DoadorDAO();
+        Doador novo = new Doador("Joao Teste", "98765432100", "1234",
+                                "85977777777", "joao@teste.com", "Rua C, 30");
+        System.out.println("Doador inserido? " + doadorDao.inserir(novo));
+        System.out.println("Busca: " + doadorDao.buscarPorCpf("98765432100").getNome());
+        System.out.println("Total de doadores: " + doadorDao.listar().size());
+
+        // Teste InstituicaoDAO
+        InstituicaoDAO instDao = new InstituicaoDAO();
+        Instituicao nova = new Instituicao("Instituicao Dois", "11222333000144", "1234",
+                                        "Rua D, 40", "inst2@teste.com", "85966666666");
+        System.out.println("Instituicao inserida? " + instDao.inserir(nova));
+        System.out.println("Busca: " + instDao.buscarPorCnpj("11222333000144").getNome());
+        System.out.println("Total de instituicoes: " + instDao.listar().size());
     }
 }
