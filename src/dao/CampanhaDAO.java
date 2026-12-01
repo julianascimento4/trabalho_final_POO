@@ -12,8 +12,8 @@ public class CampanhaDAO {
 
     public boolean inserir(Campanha c) {
         String sql = "INSERT INTO campanha (id_campanha, titulo, descricao, meta_valor, "
-                   + "valor_arrecadado, situacao, data_inicio, id_instituicao) "
-                   + "VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
+                   + "situacao, data_inicio, cnpj_instituicao) "
+                   + "VALUES (?, ?, ?, ?, ?, ?, ?)";
 
         try (Connection con = Conexao.getConexao();
              PreparedStatement ps = con.prepareStatement(sql)) {
@@ -22,10 +22,9 @@ public class CampanhaDAO {
             ps.setString(2, c.getTitulo());
             ps.setString(3, c.getDescricao());
             ps.setDouble(4, c.getMetaValor());
-            ps.setDouble(5, c.getValorArrecadado());
             ps.setString(6, c.getSituacao().name());
             ps.setDate(7, Date.valueOf(c.getDataInicio()));
-            ps.setInt(8, c.getInstituicao().getIdInstituicao());
+            ps.setString(8, c.getInstituicao().getCnpj());
 
             ps.executeUpdate();
             return true;

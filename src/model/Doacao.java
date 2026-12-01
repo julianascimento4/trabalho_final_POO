@@ -2,7 +2,7 @@ package model;
 
 import java.time.LocalDate;
 
-public abstract class Doacao {
+public class Doacao {
     private int id;
     private Doador doador;
     private Campanha campanha;

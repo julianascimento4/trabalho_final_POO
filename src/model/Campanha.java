@@ -3,16 +3,15 @@ package model;
 import java.time.LocalDate;
 import enums.SituacaoCampanha;
 import excecoes.ValorInvalidoException;
+import java.util.ArrayList;
 
 public class Campanha {
 	private String idCampanha;
 	private String titulo;
 	private String descricao;
 	private double metaValor;
-	private double valorArrecadado;
 	private SituacaoCampanha situacao;
 	private LocalDate dataInicio;
-	private Instituicao idInstituicao;
 	private Instituicao instituicao;
 	
 	// Construtor vazio (usado ao ler o banco de dados)
@@ -20,7 +19,7 @@ public class Campanha {
 	
 	// Construtor completo: situação e arrecadado sem começam fixos
 	public Campanha(String idCampanha, String titulo, String descricao, 
-					LocalDate dataInicio, Instituicao idInstituicao, 
+					LocalDate dataInicio, Instituicao instituicao, 
 					double metaArrecadacao) {
 		this.idCampanha = idCampanha;
 		this.titulo = titulo;
@@ -28,8 +27,7 @@ public class Campanha {
 		this.situacao = SituacaoCampanha.ATIVA;
 		this.dataInicio = dataInicio;
 		this.metaValor = metaArrecadacao;
-		this.valorArrecadado = 0.00;
-		this.idInstituicao = idInstituicao;
+		this.instituicao = instituicao;
 	}
 	
 	// Sobrecarga de construtor: sem data, usa a data de hoje.
@@ -38,6 +36,16 @@ public class Campanha {
 		this(idCampanha, titulo, descricao, LocalDate.now(), instituicao, metaValor);
 	}
 	
+	private ArrayList<Doacao> doacoes = new ArrayList<>();
+
+	public double getValorArrecadado() {
+		double total = 0;
+		for (Doacao d : doacoes) {
+			total += d.getValor();
+		}
+		return total;
+	}
+
 	public String getIdCampanha() {
 		return idCampanha;
 	}
@@ -69,11 +77,6 @@ public class Campanha {
 	public void setMetaValor(double metaValor) {
 		this.metaValor = metaValor;
 	}
-
-	public double getValorArrecadado() {
-		return valorArrecadado;
-	}
-
 	
 	public Instituicao getInstituicao() {
 		return instituicao;
@@ -81,11 +84,6 @@ public class Campanha {
 
 	public void setInstituicao(Instituicao instituicao) {
 		this.instituicao = instituicao;
-	}
-
-	// Usado apenas pelo DAO ao montar a campanha lida do banco
-	public void setValorArrecadado(double valorArrecadado) {
-		this.valorArrecadado = valorArrecadado;
 	}
 		
 	public SituacaoCampanha getSituacao() {
@@ -104,18 +102,9 @@ public class Campanha {
 		this.dataInicio = dataInicio;
 	}
 
-	public Instituicao getIdInstituicao() {
-		return idInstituicao;
-	}
-
-	public void setIdInstituicao(Instituicao idInstituicao) {
-		this.idInstituicao = idInstituicao;
-	}
-	
-
-	public void receberDoacao(double valor)  throws ValorInvalidoException {
+	public void receberDoacao(Doacao doacao)  throws ValorInvalidoException {
 		// Validacao da doacao
-		if (valor <= 0) {
+		if (doacao.getValor() <= 0) {
 			throw new ValorInvalidoException("O valor da doação deve ser maior que zero.");
 		}
 		
@@ -124,12 +113,12 @@ public class Campanha {
 			throw new ValorInvalidoException("Esta campanha não está mais recebendo doações.");
 		}
 		
-		this.valorArrecadado += valor;
+		doacoes.add(doacao);
 		atualizarSituacao();
 	}
 	
 	private void atualizarSituacao() {
-		if (this.valorArrecadado >= this.metaValor) {
+		if (getValorArrecadado() >= this.metaValor) {
 			this.situacao = SituacaoCampanha.META_ATINGIDA;
 		}
 	}
@@ -142,13 +131,13 @@ public class Campanha {
 		if (this.metaValor <= 0) {
 			return 0;
 		}
-		return (this.valorArrecadado / this.metaValor) * 100;
+		return (getValorArrecadado() / this.metaValor) * 100;
 	}
 	
 	@Override
 	public String toString() {
 		return "A campanha " + titulo + " já arrecadou " 
-				+ valorArrecadado + " de " + metaValor + 
+				+ getValorArrecadado() + " de " + metaValor + 
 				" e encontra-se " + situacao;
 	}
 		
