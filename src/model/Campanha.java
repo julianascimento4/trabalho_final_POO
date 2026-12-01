@@ -5,7 +5,7 @@ import enums.SituacaoCampanha;
 import excecoes.ValorInvalidoException;
 import java.util.ArrayList;
 
-public class Campanha {
+public class Campanha implements Exportavel{
 	private String idCampanha;
 	private String titulo;
 	private String descricao;
@@ -136,6 +136,14 @@ public class Campanha {
 
 	public void setDoacoes(ArrayList<Doacao> doacoes) {
     	this.doacoes = doacoes;
+	}
+
+	@Override
+	public String paraTexto() {
+		return "CAMPANHA | " + idCampanha + " | " + titulo
+			+ " | meta: " + metaValor
+			+ " | arrecadado: " + getValorArrecadado() 
+			+ " | " + situacao;
 	}
 	
 	@Override

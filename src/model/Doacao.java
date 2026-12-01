@@ -2,7 +2,7 @@ package model;
 
 import java.time.LocalDate;
 
-public class Doacao {
+public class Doacao implements Exportavel{
     private String id;
     private Doador doador;
     private Campanha campanha;
@@ -62,5 +62,12 @@ public class Doacao {
     }
     public void setValor(double valor) {
         this.valor = valor;
+    }
+    @Override 
+    public String paraTexto() {
+        return "DOACAO | " + id + " | " + doador.getNome() 
+            + " | valor: " + valor
+            + " | data: " + data
+            + " | campanha: " + campanha.getTitulo(); 
     }
 }
