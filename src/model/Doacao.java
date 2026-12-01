@@ -10,9 +10,8 @@ public class Doacao {
     private String descricao;
     private double valor;
 
-    public Doacao(String id, Doador doador, Campanha campanha, LocalDate data, 
+    public Doacao(Doador doador, Campanha campanha, LocalDate data, 
                 String descricao, double valor){
-        this.id = id;
         this.doador = doador;
         this.campanha = campanha;
         this.data = data;
