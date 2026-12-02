@@ -10,7 +10,7 @@ public class Conexao {
 	// Seguindo esses passos o banco deve conectar ao programa.
 	private static final String URL = "jdbc:postgresql://localhost:5432/doacoes";
 	private static final String USUARIO = "postgres";
-	private static final String SENHA = "201965";
+	private static final String SENHA = "Julia2026";
 	
 	public static Connection getConexao() throws SQLException {
 		return DriverManager.getConnection(URL, USUARIO, SENHA);

@@ -11,16 +11,23 @@ import javax.swing.border.EmptyBorder;
 
 import dao.CampanhaDAO;
 import dao.InstituicaoDAO;
+
 import model.Campanha;
+import model.Doador;
 import model.Instituicao;
+
 import service.CampanhaService;
 import service.InstituicaoService;
 
 public class CadastroCampanha extends JFrame {
 
-    public CadastroCampanha() {
+    private final Doador doadorLogado;
 
-        setTitle("");
+    public CadastroCampanha(Doador doadorLogado) {
+
+        this.doadorLogado = doadorLogado;
+
+        setTitle("Cadastrar Campanha");
         setSize(866, 608);
         setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
         setLocationRelativeTo(null);
@@ -61,16 +68,25 @@ public class CadastroCampanha extends JFrame {
 
         JLabel lblDescricao = criarLabel("Descrição:");
         JTextArea txtDescricao = new JTextArea();
-        txtDescricao.setFont(new Font("Arial", Font.PLAIN, 16));
+
+        txtDescricao.setFont(
+            new Font("Arial", Font.PLAIN, 16)
+        );
+
         txtDescricao.setLineWrap(true);
         txtDescricao.setWrapStyleWord(true);
 
-        JScrollPane scrollDescricao = new JScrollPane(txtDescricao);
+        JScrollPane scrollDescricao = new JScrollPane(
+            txtDescricao
+        );
 
         JLabel lblMeta = criarLabel("Meta de arrecadação:");
         JTextField txtMeta = new JTextField();
 
-        JLabel lblData = criarLabel("Data de inicio (dd/mm/aaaa):");
+        JLabel lblData = criarLabel(
+            "Data de início (dd/mm/aaaa):"
+        );
+
         JTextField txtData = new JTextField();
 
         // Adicionando campos
@@ -99,7 +115,7 @@ public class CadastroCampanha extends JFrame {
         painelBotoes.add(btnCadastrar);
         painelBotoes.add(btnVoltar);
 
-        // Ações dos botões
+        // Ação do botão Cadastrar
         btnCadastrar.addActionListener(e -> {
 
             if (txtNome.getText().trim().isEmpty()
@@ -112,63 +128,116 @@ public class CadastroCampanha extends JFrame {
                     "Preencha todos os campos!"
                 );
 
-            } else {
+                return;
+            }
 
-                try {
-                    double meta = Double.parseDouble(txtMeta.getText().trim().replace(",", "."));
-                    if (meta <= 0) {
-                        JOptionPane.showMessageDialog(this, "A meta deve ser maior que zero!");
-                        return;
-                    }
+            try {
 
-                    LocalDate data = LocalDate.parse(txtData.getText().trim(),
-                            DateTimeFormatter.ofPattern("dd/MM/yyyy"));
+                double meta = Double.parseDouble(
+                    txtMeta.getText().trim().replace(",", ".")
+                );
 
-                    Instituicao inst = new InstituicaoService(new InstituicaoDAO())
-                            .buscarPorCnpj("12345678000199");   // instituição de teste
-                    if (inst == null) {
-                        JOptionPane.showMessageDialog(this, "Instituição de teste não encontrada no banco!");
-                        return;
-                    }
+                if (meta <= 0) {
 
-                    Campanha nova = new Campanha("C" + System.currentTimeMillis(),
-                            txtNome.getText().trim(), txtDescricao.getText().trim(),
-                            data, inst, meta);
+                    JOptionPane.showMessageDialog(
+                        this,
+                        "A meta deve ser maior que zero!"
+                    );
 
-                    if (new CampanhaService(new CampanhaDAO()).cadastrar(nova)) {
-                        JOptionPane.showMessageDialog(this, "Campanha cadastrada com sucesso!");
-                        txtNome.setText("");
-                        txtDescricao.setText("");
-                        txtMeta.setText("");
-                        txtData.setText("");
-                    } else {
-                        JOptionPane.showMessageDialog(this, "Não foi possível gravar a campanha.");
-                    }
-
-                } catch (NumberFormatException ex) {
-                    JOptionPane.showMessageDialog(this, "Digite uma meta válida!");
-                } catch (DateTimeParseException ex) {
-                    JOptionPane.showMessageDialog(this, "Use a data no formato dd/mm/aaaa!");
+                    return;
                 }
+
+                LocalDate data = LocalDate.parse(
+                    txtData.getText().trim(),
+                    DateTimeFormatter.ofPattern("dd/MM/yyyy")
+                );
+
+                // Buscar instituição de teste
+                Instituicao inst = new InstituicaoService(
+                    new InstituicaoDAO()
+                ).buscarPorCnpj("12345678000199");
+
+                if (inst == null) {
+
+                    JOptionPane.showMessageDialog(
+                        this,
+                        "Instituição de teste não encontrada no banco!"
+                    );
+
+                    return;
+                }
+
+                // Criar campanha
+                Campanha nova = new Campanha(
+                    "C" + System.currentTimeMillis(),
+                    txtNome.getText().trim(),
+                    txtDescricao.getText().trim(),
+                    data,
+                    inst,
+                    meta
+                );
+
+                // Salvar no banco
+                if (new CampanhaService(
+                        new CampanhaDAO()
+                    ).cadastrar(nova)) {
+
+                    JOptionPane.showMessageDialog(
+                        this,
+                        "Campanha cadastrada com sucesso!"
+                    );
+
+                    txtNome.setText("");
+                    txtDescricao.setText("");
+                    txtMeta.setText("");
+                    txtData.setText("");
+
+                } else {
+
+                    JOptionPane.showMessageDialog(
+                        this,
+                        "Não foi possível gravar a campanha."
+                    );
+                }
+
+            } catch (NumberFormatException ex) {
+
+                JOptionPane.showMessageDialog(
+                    this,
+                    "Digite uma meta válida!"
+                );
+
+            } catch (DateTimeParseException ex) {
+
+                JOptionPane.showMessageDialog(
+                    this,
+                    "Use a data no formato dd/mm/aaaa!"
+                );
             }
         });
 
+        // Ação do botão Voltar
         btnVoltar.addActionListener(e -> {
-            new TelaInicial().setVisible(true);
+
+            new TelaInicial(doadorLogado).setVisible(true);
             dispose();
+
         });
 
         // Organização da tela
         painelPrincipal.add(
-            painelTitulo, BorderLayout.NORTH
+            painelTitulo,
+            BorderLayout.NORTH
         );
 
         painelPrincipal.add(
-            painelFormulario, BorderLayout.CENTER
+            painelFormulario,
+            BorderLayout.CENTER
         );
 
         painelPrincipal.add(
-            painelBotoes, BorderLayout.SOUTH
+            painelBotoes,
+            BorderLayout.SOUTH
         );
 
         add(painelPrincipal);
@@ -178,7 +247,11 @@ public class CadastroCampanha extends JFrame {
     private JLabel criarLabel(String texto) {
 
         JLabel label = new JLabel(texto);
-        label.setFont(new Font("Arial", Font.BOLD, 16));
+
+        label.setFont(
+            new Font("Arial", Font.BOLD, 16)
+        );
+
         label.setForeground(Color.BLACK);
 
         return label;
@@ -212,19 +285,28 @@ public class CadastroCampanha extends JFrame {
             }
         };
 
-        botao.setFont(new Font("Arial", Font.BOLD, 18));
-        botao.setBackground(new Color(202, 211, 220));
+        botao.setFont(
+            new Font("Arial", Font.BOLD, 18)
+        );
+
+        botao.setBackground(
+            new Color(202, 211, 220)
+        );
+
         botao.setForeground(Color.BLACK);
         botao.setFocusPainted(false);
         botao.setBorderPainted(false);
         botao.setContentAreaFilled(false);
         botao.setOpaque(false);
+
         botao.setCursor(
             new Cursor(Cursor.HAND_CURSOR)
         );
-        botao.setPreferredSize(new Dimension(200, 50));
+
+        botao.setPreferredSize(
+            new Dimension(200, 50)
+        );
 
         return botao;
     }
 }
-

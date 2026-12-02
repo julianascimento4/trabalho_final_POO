@@ -1,17 +1,21 @@
-
 package view;
 
 import java.awt.*;
 import javax.swing.*;
 import javax.swing.border.EmptyBorder;
 
+import model.Doador;
+
 public class TelaInicial extends JFrame {
 
     private JPanel painelPrincipal;
+    private final Doador doadorLogado;
 
-    public TelaInicial() {
+    public TelaInicial(Doador doadorLogado) {
 
-        setTitle("");
+        this.doadorLogado = doadorLogado;
+
+        setTitle("Tela Inicial");
         setSize(866, 608);
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setLocationRelativeTo(null);
@@ -20,8 +24,10 @@ public class TelaInicial extends JFrame {
         painelPrincipal = new JPanel(new BorderLayout());
         painelPrincipal.setBackground(Color.WHITE);
 
-        // Título
-        JLabel lblBemVindo = new JLabel("Bem-vindo(a)");
+        JLabel lblBemVindo = new JLabel(
+            "Bem-vindo(a), " + doadorLogado.getNome()
+        );
+
         lblBemVindo.setFont(new Font("Arial", Font.BOLD, 32));
         lblBemVindo.setForeground(Color.BLACK);
 
@@ -36,7 +42,6 @@ public class TelaInicial extends JFrame {
 
         painelTitulo.add(lblBemVindo);
 
-        // Painel dos botões
         JPanel painelBotoes = new JPanel(
             new GridLayout(2, 1, 0, 36)
         );
@@ -46,41 +51,51 @@ public class TelaInicial extends JFrame {
             new EmptyBorder(55, 50, 90, 50)
         );
 
-        // Botões
         JButton btnCadastrar = criarBotao("Cadastrar Campanha");
         JButton btnConhecer = criarBotao("Conheça Campanhas");
 
         painelBotoes.add(btnCadastrar);
         painelBotoes.add(btnConhecer);
 
-        // Ações dos botões
         btnCadastrar.addActionListener(e -> {
-            CadastroCampanha tela = new CadastroCampanha();
+            CadastroCampanha tela = new CadastroCampanha(doadorLogado);
             tela.setVisible(true);
             this.dispose();
         });
 
         btnConhecer.addActionListener(e -> {
-            new ConhecaCampanhas().setVisible(true);
+
+            try {
+
+                ConhecaCampanhas tela =
+                        new ConhecaCampanhas(doadorLogado);
+
+                tela.setVisible(true);
+                tela.toFront();
+                tela.requestFocus();
+
+            } catch (Exception ex) {
+
+                ex.printStackTrace();
+
+                JOptionPane.showMessageDialog(
+                        this,
+                        "Erro ao abrir Conheça Campanhas:\n"
+                                + ex.toString(),
+                        "Erro",
+                        JOptionPane.ERROR_MESSAGE
+                );
+            }
         });
-
-        // Adicionando os painéis
-        painelPrincipal.add(
-            painelTitulo, BorderLayout.NORTH
-        );
-
-        painelPrincipal.add(
-            painelBotoes, BorderLayout.CENTER
-        );
+        painelPrincipal.add(painelTitulo, BorderLayout.NORTH);
+        painelPrincipal.add(painelBotoes, BorderLayout.CENTER);
 
         add(painelPrincipal);
     }
 
-    // Método para criar botões arredondados
     private JButton criarBotao(String texto) {
 
         JButton botao = new JButton(texto) {
-
             @Override
             protected void paintComponent(Graphics g) {
 
@@ -99,7 +114,6 @@ public class TelaInicial extends JFrame {
                 );
 
                 g2.dispose();
-
                 super.paintComponent(g);
             }
         };
@@ -107,23 +121,18 @@ public class TelaInicial extends JFrame {
         botao.setFont(new Font("Arial", Font.BOLD, 32));
         botao.setBackground(new Color(202, 211, 220));
         botao.setForeground(Color.BLACK);
-
         botao.setFocusPainted(false);
         botao.setBorderPainted(false);
         botao.setContentAreaFilled(false);
         botao.setOpaque(false);
-
-        botao.setCursor(
-            new Cursor(Cursor.HAND_CURSOR)
-        );
+        botao.setCursor(new Cursor(Cursor.HAND_CURSOR));
 
         return botao;
     }
 
     public static void main(String[] args) {
-
         SwingUtilities.invokeLater(() -> {
-            new TelaInicial().setVisible(true);
+            new TelaCadastro().setVisible(true);
         });
     }
 }
