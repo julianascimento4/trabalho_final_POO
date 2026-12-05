@@ -44,49 +44,63 @@ public class DoacaoDAO {
                 return false;   
             }
     }
+    
     public ArrayList<Doacao> listarPorCampanha(Campanha camp) {
         ArrayList<Doacao> lista = new ArrayList<>();
-
-        // Buscar as doações desta campanha no banco
+    
         String sql = "SELECT d.id_doacao, d.valor, d.data_doacao, d.descricao, "
-               + "p.cpf, p.nome, p.email, p.senha, p.telefone, p.endereco "
-               + "FROM doacao d "
-               + "JOIN doador p ON d.cpf_doador = p.cpf "
-               + "WHERE d.id_campanha = ?";
-        
+                   + "p.cpf, p.nome, p.email, p.senha, p.telefone, "
+                   + "p.rua, p.numero, p.bairro, p.cidade, p.estado, p.cep "
+                   + "FROM doacao d "
+                   + "INNER JOIN doador p ON d.cpf_doador = p.cpf "
+                   + "WHERE d.id_campanha = ?";
+    
         try (Connection con = Conexao.getConexao();
-            PreparedStatement ps = con.prepareStatement(sql)) {
-
+             PreparedStatement ps = con.prepareStatement(sql)) {
+            
             ps.setString(1, camp.getIdCampanha());
-
+            
             try (ResultSet rs = ps.executeQuery()) {
-                while(rs.next()) {
-
+            
+                while (rs.next()) {
+                
                     Doador doador = new Doador(
                         rs.getString("nome"),
                         rs.getString("cpf"),
                         rs.getString("senha"),
                         rs.getString("telefone"),
                         rs.getString("email"),
-                        rs.getString("endereco"));
-                    
+                        rs.getString("rua"),
+                        rs.getString("numero"),
+                        rs.getString("bairro"),
+                        rs.getString("cidade"),
+                        rs.getString("estado"),
+                        rs.getString("cep")
+                    );
+                
                     Doacao d = new Doacao(
                         doador,
                         camp,
                         rs.getDate("data_doacao").toLocalDate(),
                         rs.getString("descricao"),
-                        rs.getDouble("valor"));
-                    
-                    // o construtor gera um id novo, então voltamos o id real do banco
+                        rs.getDouble("valor")
+                    );
+                
+                    // Recupera o ID original da doação no banco.
                     d.setId(rs.getString("id_doacao"));
-
+                
                     lista.add(d);
                 }
             }
+        
         } catch (SQLException e) {
+            System.err.println("Erro ao listar doações da campanha: "
+                               + camp.getIdCampanha());
             e.printStackTrace();
         }
+    
         return lista;
     }
+
     
 }

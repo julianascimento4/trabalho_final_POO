@@ -20,6 +20,9 @@ import javax.swing.JOptionPane;
 import java.awt.event.ActionListener;
 import java.awt.event.ActionEvent;
 
+import dao.DoadorDAO;
+import model.Doador;
+
 public class TelaCadastro extends JFrame {
 
     private static final long serialVersionUID = 1L;
@@ -70,7 +73,7 @@ public class TelaCadastro extends JFrame {
         painelCentral.setLayout(new GridBagLayout());
 
         // Título
-        JLabel lblTitulo = new JLabel("Login do Usuário");
+        JLabel lblTitulo = new JLabel("CPF");
         lblTitulo.setFont(new Font("Arial", Font.BOLD, 34));
 
         GridBagConstraints gbcTitulo = new GridBagConstraints();
@@ -84,7 +87,7 @@ public class TelaCadastro extends JFrame {
         painelCentral.add(lblTitulo, gbcTitulo);
 
         // Label usuário
-        JLabel lblUsuario = new JLabel("Login");
+        JLabel lblUsuario = new JLabel("CPF");
         lblUsuario.setFont(new Font("Arial", Font.BOLD, 20));
 
         GridBagConstraints gbcUsuario = new GridBagConstraints();
@@ -154,38 +157,54 @@ public class TelaCadastro extends JFrame {
         btnRegistrar.setFont(new Font("Arial", Font.BOLD, 18));
 
         // Evento do botão entrar
-        btnEntrar.addActionListener(new ActionListener() {
+        btnEntrar.addActionListener(e -> {
 
-            public void actionPerformed(ActionEvent e) {
+            String cpf = txtUsuario.getText().replaceAll("\\D", "");
+            String senha = new String(passwordField.getPassword());
 
-                String usuario = txtUsuario.getText();
-                char[] senha = passwordField.getPassword();
+            if (cpf.isEmpty() || senha.isEmpty()) {
+                JOptionPane.showMessageDialog(
+                    TelaCadastro.this,
+                    "Preencha o CPF e a senha!"
+                );
+                return;
+            }
 
-                if (usuario.equals("admin") &&
-                    new String(senha).equals("1234")) {
+            DoadorDAO dao = new DoadorDAO();
 
+            Doador doador = dao.buscarPorCpf(cpf);
+
+            System.out.println("Doador encontrado? " + (doador != null));
+
+            if (doador != null) {
+                boolean senhaCorreta = doador.getSenha().equals(senha);
+
+                System.out.println("Senha corresponde? " + senhaCorreta);
+
+                if (senhaCorreta) {
                     JOptionPane.showMessageDialog(
                         TelaCadastro.this,
                         "Login realizado com sucesso!"
                     );
 
-                    TelaInicial tela = new TelaInicial();
+                    TelaInicial tela = new TelaInicial(doador);
                     tela.setVisible(true);
-
                     TelaCadastro.this.dispose();
 
                 } else {
-
                     JOptionPane.showMessageDialog(
                         TelaCadastro.this,
-                        "Usuário ou senha incorretos!",
-                        "Erro de login",
-                        JOptionPane.ERROR_MESSAGE
+                        "Senha incorreta!"
                     );
                 }
+
+            } else {
+                JOptionPane.showMessageDialog(
+                    TelaCadastro.this,
+                    "CPF não encontrado!"
+                );
             }
         });
-
         painelBotoes.add(btnEntrar);
         painelBotoes.add(btnRegistrar);
 

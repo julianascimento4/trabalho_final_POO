@@ -1,17 +1,42 @@
 
 package view;
 
-import java.awt.*;
-import javax.swing.*;
+import java.awt.BorderLayout;
+import java.awt.Color;
+import java.awt.FlowLayout;
+import java.awt.Font;
+import java.awt.Dimension;
+import java.text.NumberFormat;
+import java.time.format.DateTimeFormatter;
+import java.util.ArrayList;
+import java.util.Locale;
+
+import javax.swing.JFrame;
+import javax.swing.JLabel;
+import javax.swing.JPanel;
+import javax.swing.JScrollPane;
+import javax.swing.JTable;
+import javax.swing.JButton;
+import javax.swing.SwingUtilities;
 import javax.swing.border.EmptyBorder;
 import javax.swing.table.DefaultTableModel;
+
+import dao.HistoricoDoacoesDAO;
+import model.Doacao;
 
 public class HistoricoDoacoes extends JFrame {
 
     private JTable tabela;
     private DefaultTableModel modelo;
 
-    public HistoricoDoacoes() {
+    private HistoricoDoacoesDAO dao;
+
+    private String idCampanha;
+
+    public HistoricoDoacoes(String idCampanha) {
+
+        this.idCampanha = idCampanha;
+        this.dao = new HistoricoDoacoesDAO();
 
         setTitle("Histórico de Doações");
         setSize(866, 608);
@@ -19,224 +44,194 @@ public class HistoricoDoacoes extends JFrame {
         setLocationRelativeTo(null);
         setResizable(false);
 
-        JPanel painelPrincipal = new JPanel(new BorderLayout());
+        JPanel painelPrincipal = new JPanel(
+                new BorderLayout());
+
         painelPrincipal.setBackground(Color.WHITE);
 
         // Título
-        JLabel lblTitulo = new JLabel("Histórico de Doações");
-        lblTitulo.setFont(new Font("Arial", Font.BOLD, 32));
+        JLabel lblTitulo = new JLabel(
+                "Histórico de Doações");
+
+        lblTitulo.setFont(
+                new Font("Arial", Font.BOLD, 32));
+
         lblTitulo.setForeground(Color.BLACK);
 
         JPanel painelTitulo = new JPanel(
-            new FlowLayout(FlowLayout.LEFT)
-        );
+                new FlowLayout(FlowLayout.LEFT));
 
         painelTitulo.setBackground(Color.WHITE);
+
         painelTitulo.setBorder(
-            new EmptyBorder(35, 45, 15, 0)
-        );
+                new EmptyBorder(35, 45, 15, 0));
 
         painelTitulo.add(lblTitulo);
 
         // Subtítulo
         JLabel lblSubtitulo = new JLabel(
-            "Consulte suas doações realizadas."
-        );
+                "Confira todas as contribuições recebidas pela campanha.");
 
         lblSubtitulo.setFont(
-            new Font("Arial", Font.PLAIN, 16)
-        );
+                new Font("Arial", Font.PLAIN, 16));
 
         JPanel painelSubtitulo = new JPanel(
-            new FlowLayout(FlowLayout.LEFT)
-        );
+                new FlowLayout(FlowLayout.LEFT));
 
         painelSubtitulo.setBackground(Color.WHITE);
+
         painelSubtitulo.add(lblSubtitulo);
 
+        // Cabeçalho
         JPanel painelCabecalho = new JPanel(
-            new BorderLayout()
-        );
+                new BorderLayout());
 
         painelCabecalho.setBackground(Color.WHITE);
-        painelCabecalho.add(
-            painelTitulo, BorderLayout.NORTH
-        );
 
         painelCabecalho.add(
-            painelSubtitulo, BorderLayout.CENTER
-        );
+                painelTitulo, BorderLayout.NORTH);
 
-        // Tabela de doações
+        painelCabecalho.add(
+                painelSubtitulo, BorderLayout.CENTER);
+
+        // Tabela
         String[] colunas = {
-            "Campanha", "Valor", "Data"
+                "Doador",
+                "Valor",
+                "Data",
+                "Descrição"
         };
 
         modelo = new DefaultTableModel(colunas, 0) {
 
             @Override
-            public boolean isCellEditable(int row, int column) {
+            public boolean isCellEditable(
+                    int row, int column) {
+
                 return false;
             }
         };
 
         tabela = new JTable(modelo);
 
-        tabela.setFont(new Font("Arial", Font.PLAIN, 15));
+        tabela.setFont(
+                new Font("Arial", Font.PLAIN, 14));
+
         tabela.setRowHeight(40);
+
         tabela.setSelectionBackground(
-            new Color(202, 211, 220)
-        );
+                new Color(202, 211, 220));
 
         tabela.getTableHeader().setFont(
-            new Font("Arial", Font.BOLD, 16)
-        );
+                new Font("Arial", Font.BOLD, 15));
 
         tabela.getTableHeader().setBackground(
-            new Color(202, 211, 220)
-        );
+                new Color(202, 211, 220));
 
-        // Dados de exemplo
-        modelo.addRow(new Object[] {
-            "Ajude uma família",
-            "R$ 100,00",
-            "20/11/2026"
-        });
-
-        modelo.addRow(new Object[] {
-            "Alimentos para todos",
-            "R$ 50,00",
-            "25/11/2026"
-        });
-
+        // Rolagem da tabela
         JScrollPane scroll = new JScrollPane(tabela);
 
         scroll.setBorder(
-            new EmptyBorder(20, 45, 20, 45)
-        );
+                new EmptyBorder(20, 45, 20, 45));
 
-        // Botões
+        // Botão voltar
+        JButton btnVoltar = new JButton("Voltar");
+
+        btnVoltar.setFont(
+                new Font("Arial", Font.BOLD, 17));
+
+        btnVoltar.setBackground(
+                new Color(202, 211, 220));
+
+        btnVoltar.setForeground(Color.BLACK);
+
+        btnVoltar.setFocusPainted(false);
+
+        btnVoltar.setPreferredSize(
+                new Dimension(190, 45));
+
         JPanel painelBotoes = new JPanel(
-            new FlowLayout(FlowLayout.CENTER, 25, 15)
-        );
+                new FlowLayout(FlowLayout.CENTER, 25, 15));
 
         painelBotoes.setBackground(Color.WHITE);
 
-        JButton btnExcluir = criarBotao("Excluir doação");
-        JButton btnVoltar = criarBotao("Voltar");
-
-        painelBotoes.add(btnExcluir);
         painelBotoes.add(btnVoltar);
 
-        // Excluir doação selecionada
-        btnExcluir.addActionListener(e -> {
+        btnVoltar.addActionListener(e -> dispose());
 
-            int linha = tabela.getSelectedRow();
-
-            if (linha == -1) {
-
-                JOptionPane.showMessageDialog(
-                    this,
-                    "Selecione uma doação para excluir!"
-                );
-
-            } else {
-
-                int resposta = JOptionPane.showConfirmDialog(
-                    this,
-                    "Deseja realmente excluir esta doação?",
-                    "Confirmar exclusão",
-                    JOptionPane.YES_NO_OPTION
-                );
-
-                if (resposta == JOptionPane.YES_OPTION) {
-
-                    modelo.removeRow(linha);
-
-                    JOptionPane.showMessageDialog(
-                        this,
-                        "Doação removida da tabela!"
-                    );
-                }
-            }
-        });
-
-        // Voltar
-        btnVoltar.addActionListener(e -> {
-            dispose();
-        });
-
-        // Organização
+        // Organização da tela
         painelPrincipal.add(
-            painelCabecalho, BorderLayout.NORTH
-        );
+                painelCabecalho,
+                BorderLayout.NORTH);
 
         painelPrincipal.add(
-            scroll, BorderLayout.CENTER
-        );
+                scroll,
+                BorderLayout.CENTER);
 
         painelPrincipal.add(
-            painelBotoes, BorderLayout.SOUTH
-        );
+                painelBotoes,
+                BorderLayout.SOUTH);
 
         add(painelPrincipal);
+
+        // Carregar doações
+        carregarDoacoes();
     }
 
-    // Botões arredondados
-    private JButton criarBotao(String texto) {
+    // Buscar e exibir as doações da campanha
+    private void carregarDoacoes() {
 
-        JButton botao = new JButton(texto) {
+        modelo.setRowCount(0);
 
-            @Override
-            protected void paintComponent(Graphics g) {
+        ArrayList<Doacao> lista =
+                dao.listarPorCampanha(idCampanha);
 
-                Graphics2D g2 = (Graphics2D) g.create();
+        NumberFormat formatoMoeda =
+                NumberFormat.getCurrencyInstance(
+                        new Locale("pt", "BR"));
 
-                g2.setRenderingHint(
-                    RenderingHints.KEY_ANTIALIASING,
-                    RenderingHints.VALUE_ANTIALIAS_ON
-                );
+        DateTimeFormatter formatoData =
+                DateTimeFormatter.ofPattern("dd/MM/yyyy");
 
-                g2.setColor(getBackground());
+        for (Doacao d : lista) {
 
-                g2.fillRoundRect(
-                    0, 0, getWidth(), getHeight(),
-                    100, 100
-                );
+            modelo.addRow(new Object[] {
 
-                g2.dispose();
+                    d.getDoador().getNome(),
 
-                super.paintComponent(g);
-            }
-        };
+                    formatoMoeda.format(d.getValor()),
 
-        botao.setFont(
-            new Font("Arial", Font.BOLD, 17)
-        );
+                    d.getData().format(formatoData),
 
-        botao.setBackground(new Color(202, 211, 220));
-        botao.setForeground(Color.BLACK);
-        botao.setFocusPainted(false);
-        botao.setBorderPainted(false);
-        botao.setContentAreaFilled(false);
-        botao.setOpaque(false);
+                    d.getDescricao()
+            });
+        }
 
-        botao.setCursor(
-            new Cursor(Cursor.HAND_CURSOR)
-        );
+        if (lista.isEmpty()) {
 
-        botao.setPreferredSize(
-            new Dimension(190, 45)
-        );
+            JLabel aviso = new JLabel(
+                    "Esta campanha ainda não recebeu doações.");
 
-        return botao;
+            aviso.setFont(
+                    new Font("Arial", Font.PLAIN, 16));
+
+            javax.swing.JOptionPane.showMessageDialog(
+                    this,
+                    aviso,
+                    "Histórico de Doações",
+                    javax.swing.JOptionPane.INFORMATION_MESSAGE);
+        }
     }
 
+    // Teste da tela
     public static void main(String[] args) {
 
         SwingUtilities.invokeLater(() -> {
-            new HistoricoDoacoes().setVisible(true);
+
+            // Substitua pelo ID de uma campanha existente
+            new HistoricoDoacoes("CAMP001")
+                    .setVisible(true);
+
         });
     }
 }
-
