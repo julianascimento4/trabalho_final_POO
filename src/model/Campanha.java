@@ -138,6 +138,7 @@ public class Campanha implements Exportavel{
     	this.doacoes = doacoes;
 	}
 
+	// Sobreescrita de metodo abstrato da interface
 	@Override
 	public String paraTexto() {
 		return "CAMPANHA | " + idCampanha + " | " + titulo

@@ -21,8 +21,10 @@ public class Doacao implements Exportavel{
         // cria id com formato de D+horario+quantidade de doações
         this.id = "D" + System.currentTimeMillis() + "-" + totalDoacoes;
     }
+    //metodo statico privado
     private static int totalDoacoes = 0;
 
+    // implementação publia de metodo statico
     public static int getTotalDoacoes() {
         return totalDoacoes;
     }
@@ -63,6 +65,8 @@ public class Doacao implements Exportavel{
     public void setValor(double valor) {
         this.valor = valor;
     }
+
+    //Sobrescrita de metodo, original da interface
     @Override 
     public String paraTexto() {
         return "DOACAO | " + id + " | " + doador.getNome() 

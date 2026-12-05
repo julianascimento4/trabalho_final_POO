@@ -1,5 +1,6 @@
 package model;
 
+// classe herança
 public class Doador extends Pessoa {
     private String endereco;
     
